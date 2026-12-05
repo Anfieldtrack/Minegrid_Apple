@@ -1,0 +1,19 @@
+
+/* Separate mobile layout; the desktop package is unchanged. */
+body,body.cover-view{min-width:0;padding:0 10px;font-size:14px}
+header.desktop-header{min-height:64px;padding:10px 0;gap:8px;max-width:none}
+.brand{position:static;transform:none;gap:5px}.brand b{font-size:20px}.brand img{width:28px;height:32px}.brand small,.brand span{display:none}
+.header-actions{max-width:48%;gap:6px}#profile{max-width:180px;min-width:0;font-size:13px}
+.desktop-layout{display:block;padding-top:10px;max-width:none}#cover{min-height:0;padding:16px 0}h1{font-size:68px;margin:12px 0}.english-title{font-size:15px}.intro{font-size:15px}.badges{gap:6px}.badges span{font-size:12px;padding:5px 8px}.cover-actions{gap:8px;margin:20px 0}.cover-actions button{font-size:15px;padding:10px;min-height:46px}.cover-actions .primary{min-width:120px}.level-cards{gap:6px}.level-cards button{min-height:110px;padding:10px 6px}.level-cards small{font-size:10px;letter-spacing:0}.level-cards b{font-size:23px}.level-cards span{font-size:11px}#leaderboard{min-height:0;padding:14px;margin:14px 0}#leaderboard h2{font-size:18px}#scores li{font-size:14px}.pagination button{min-width:80px;padding:7px}footer{font-size:12px}
+body:not(.cover-view){height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+body:not(.cover-view) header.desktop-header{height:auto;min-height:0;flex:0 0 auto;padding:5px 6px;display:flex;flex-wrap:wrap;gap:5px}
+body:not(.cover-view) .brand{order:0}body:not(.cover-view) .brand b{display:block;font-size:17px}body:not(.cover-view) #homeButton{order:1}
+body:not(.cover-view) .header-actions{order:2;margin-left:auto;max-width:52%}body:not(.cover-view) #profile{display:block;max-width:130px}
+body:not(.cover-view) #playControls{order:3;flex:0 0 100%;width:100%;display:flex;flex-wrap:wrap;gap:5px}
+body:not(.cover-view) header button,body:not(.cover-view) header select,body:not(.cover-view) summary{height:36px;min-height:36px;font-size:13px;padding:5px 8px}
+body:not(.cover-view) #difficulty{width:165px;flex:1}body:not(.cover-view) #playMode{width:100px}body:not(.cover-view) #compactStats{display:flex;margin-left:auto;font-size:12px;gap:8px}
+body:not(.cover-view) #boardScroll{display:block;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+body:not(.cover-view) #board{margin:auto;touch-action:pan-x pan-y}
+body:not(.cover-view) #board .cell{touch-action:pan-x pan-y;-webkit-touch-callout:none;user-select:none}
+body:not(.cover-view) #message{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));font-size:12px;max-width:92vw}
+#morePanel{right:0}dialog{width:92vw;padding:22px}dialog input{font-size:18px}#fireworks{height:100%}

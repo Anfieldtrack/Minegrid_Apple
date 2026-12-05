@@ -1,0 +1,74 @@
+/* Desktop composition: native-resolution text, separate cover and board. */
+body{min-width:900px;padding:0 32px;background:radial-gradient(ellipse at 12% 30%,#123c58aa,transparent 46%),radial-gradient(ellipse at 75% 60%,#34164b88,transparent 60%),linear-gradient(135deg,#071325,#08192c);background-attachment:fixed;font-size:16px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#a9e7ff66 1px,transparent 1px);background-size:63px 69px;opacity:.3}
+header.desktop-header{max-width:1600px;min-height:94px;border-bottom:1px solid #31566e;padding:14px 0;position:relative}.brand{position:absolute;left:50%;transform:translateX(-50%)}.brand b{font-size:27px}.brand img{width:48px;height:48px}.brand span{font-size:14px}.header-actions{display:flex;gap:10px;max-width:32%;align-items:center}#profile{max-width:260px;font-size:15px}.quiet{background:transparent}.desktop-layout{max-width:1520px;display:grid;grid-template-columns:minmax(440px,1fr) 430px;gap:36px;padding-top:36px;align-items:start}
+#cover{padding:28px 8px;min-height:650px}.eyebrow{color:#89d9ee;letter-spacing:3px;font-size:14px}h1{margin:22px 0 0;font-size:118px;font-weight:900;line-height:1.2;color:#d9faff;text-shadow:0 0 32px #27d1f075,4px 5px 0 #195478;letter-spacing:12px}.english-title{font-size:24px;font-weight:700;color:#ccecf7;margin:16px 0}.intro{font-size:18px;color:#b6cadb;margin:22px 0}.badges{display:flex;gap:12px}.badges span{padding:7px 14px;border:1px solid #3d6b7b;border-radius:22px;color:#a0deea;font-size:14px;background:#102d40}.cover-actions{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0}.cover-actions button{min-height:58px;font-size:19px;padding:12px 24px}.cover-actions .primary{box-shadow:0 0 20px #3be8ff22;border-color:#7af2ff;min-width:200px}#startRace{background:linear-gradient(#b88737,#80531d);border-color:#e1b86c;color:#fff0d0}.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level-cards button{text-align:left;min-height:140px;padding:20px;background:linear-gradient(135deg,#17324c,#0b172b);border:1px solid #456079}.level-cards button[aria-pressed=true]{border:2px solid #78e3ea;box-shadow:0 0 20px #78e3ea22}.level-cards small,.level-cards b,.level-cards span{display:block}.level-cards small{font-size:12px;color:#8ca9c2;letter-spacing:1px}.level-cards b{font-size:27px;margin:10px 0}.level-cards span{font-size:14px;color:#bacbdb}.cover-tip{margin-top:24px;color:#97b0c4;font-size:14px}
+#leaderboard{margin:0;background:linear-gradient(160deg,#102d42e8,#081727f5);padding:24px;border-color:#325269;min-height:580px;box-shadow:0 15px 45px #0003}#leaderboard h2{font-size:23px}#scores li{min-height:43px;padding:9px 0;font-size:16px;grid-template-columns:26px minmax(0,1fr) auto}#scores .name{font-size:15px}#onlineStatus{font-size:14px}#gameStage{display:none}.cover-view footer{grid-column:1/-1}
+body:not(.cover-view) .desktop-layout{display:block;max-width:1600px;padding-top:22px}body:not(.cover-view) #cover,body:not(.cover-view) #leaderboard{display:none}body:not(.cover-view) #gameStage{display:block}.setup{grid-template-columns:1fr 1fr;gap:36px}.seg{max-width:460px}.stats{grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stats div{padding:10px 20px;border-radius:8px}.stats small{display:inline;font-size:14px;margin-right:18px}.stats b{font-size:26px}.tools button{flex:0 0 auto;min-width:120px}#message{min-height:24px;margin:14px 0;font-size:15px}#boardScroll{padding:18px;max-height:calc(100vh - 355px);min-height:290px;border-radius:10px;background:#071422bb;box-shadow:inset 0 0 35px #0004}.cell{border-radius:2px;font-family:'Segoe UI','Microsoft YaHei',sans-serif;font-weight:750;background:linear-gradient(#35516a,#1c354e);text-shadow:0 1px 1px #0009}.cell.open{text-shadow:none;background:#0a1c2c;border-color:#152a3b}.cell.flag{color:#ff6468}.below{margin:12px 0}.racing .desktop-header{border-bottom-color:#c19248}.racing #time{color:#ffd080}.pagination button{min-width:110px}dialog{width:540px;max-width:90vw;padding:34px;border-radius:20px;background:linear-gradient(145deg,#1a344a,#0a1e30);box-shadow:0 24px 100px #0009}dialog h2{font-size:30px}dialog p{color:#abc2d4}dialog input{padding:16px;font-size:20px;border-color:#72d5e0;background:#071624}dialog label{font-size:16px}dialog .dialogActions{margin-top:28px}dialog::backdrop{background:#020a16dc}footer{font-size:14px;line-height:1.8;margin:16px 0;color:#91aabd}
+@media(min-width:1600px){#cover{padding-top:55px}h1{font-size:140px}.desktop-layout{gap:64px;grid-template-columns:1fr 480px}.level-cards button{min-height:160px}}
+/* Fit the entire game into the viewport. Only dialogs may scroll. */
+body:not(.cover-view){min-width:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:0 clamp(4px,1.4vw,24px)}
+body:not(.cover-view) header.desktop-header{width:100%;flex:0 0 auto;min-height:50px;height:50px;padding:4px 0}
+body:not(.cover-view) .brand img{width:32px;height:32px}
+body:not(.cover-view) .brand b{font-size:20px}
+body:not(.cover-view) .brand span{display:none}
+body:not(.cover-view) .desktop-layout{flex:1;min-height:0;width:100%;padding:8px 0 0;margin:0 auto;display:flex;flex-direction:column}
+body:not(.cover-view) #gameStage{flex:1;min-height:0;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:6px}
+body:not(.cover-view) footer{display:none}
+body:not(.cover-view) .setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-width:0}
+body:not(.cover-view) button,body:not(.cover-view) select{min-height:30px;padding:4px 10px;font-size:14px}
+body:not(.cover-view) .choices{gap:8px;align-items:center}
+body:not(.cover-view) .choices label{display:flex;align-items:center;min-width:0;gap:8px}
+body:not(.cover-view) .choices select{min-width:0}
+body:not(.cover-view) .stats{margin:0;gap:8px}
+body:not(.cover-view) .stats div{padding:4px 12px;min-width:0}
+body:not(.cover-view) .stats b{font-size:22px}
+body:not(.cover-view) .stats small{margin-right:10px}
+body:not(.cover-view) .tools{flex-wrap:nowrap;gap:6px;min-width:0}
+body:not(.cover-view) .tools button{flex:1;min-width:0}
+body:not(.cover-view) #message{min-height:20px;line-height:20px;margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.cover-view) #boardScroll{width:100%;height:100%;min-height:0;max-height:none;overflow:hidden;padding:4px;display:flex;align-items:center;justify-content:center}
+body:not(.cover-view) #board{margin:0;gap:var(--gap,1px);flex:none}
+body:not(.cover-view) .cell{min-width:0;min-height:0;padding:0;border-width:var(--stroke,1px);width:var(--cell);height:var(--cell);font-size:calc(var(--cell)*.53);overflow:hidden}
+body:not(.cover-view) .cell.prob{font-size:calc(var(--cell)*.29)}
+body:not(.cover-view) .below{margin:0;padding:0 0 6px;gap:12px;flex-wrap:nowrap;min-height:30px}
+#zoomIn,#zoomOut{display:none!important}
+@media(max-height:560px){body:not(.cover-view) header.desktop-header{height:38px;min-height:38px}body:not(.cover-view) .stats div{padding:1px 8px}body:not(.cover-view) .stats b{font-size:17px}body:not(.cover-view) #gameStage{gap:3px}body:not(.cover-view) .seg{padding:0}body:not(.cover-view) .below{min-height:24px;padding-bottom:2px}}
+@media(max-width:700px){body:not(.cover-view) .brand small,body:not(.cover-view) .brand img,body:not(.cover-view) #profile{display:none}body:not(.cover-view) .brand b{font-size:17px}body:not(.cover-view) .setup{gap:4px}body:not(.cover-view) button,body:not(.cover-view) select{font-size:12px;padding:3px 4px}body:not(.cover-view) .stats small{font-size:11px;margin-right:4px}body:not(.cover-view) .stats b{font-size:16px}body:not(.cover-view) .stats div{padding:3px}body:not(.cover-view) .tools{gap:2px}}
+
+/* Approved desktop layout: one toolbar, entire remaining viewport is the board. */
+.cover-view #playControls{display:none}
+body:not(.cover-view){height:100dvh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+body:not(.cover-view) header.desktop-header{width:100%;max-width:none;height:52px;min-height:52px;flex:0 0 52px;margin:0;padding:6px 10px;gap:8px;display:flex;flex-wrap:nowrap;border-bottom:1px solid #39556a;background:#0a1a29}
+body:not(.cover-view) .brand{position:static;transform:none;order:0;gap:4px}
+body:not(.cover-view) .brand img{display:block;width:25px;height:29px}
+body:not(.cover-view) .brand b{font-size:18px;white-space:nowrap}
+body:not(.cover-view) .brand span,body:not(.cover-view) .brand small{display:none}
+body:not(.cover-view) #homeButton{order:1}
+body:not(.cover-view) #playControls{display:flex;align-items:center;gap:6px;order:2;flex:1;min-width:0}
+body:not(.cover-view) .header-actions{order:3;display:flex;gap:6px;min-width:0;max-width:180px}
+body:not(.cover-view) header button,body:not(.cover-view) header select,body:not(.cover-view) summary{min-height:32px;height:32px;padding:4px 9px;font-size:14px;border-radius:6px;white-space:nowrap;flex:none}
+body:not(.cover-view) #difficulty{width:177px}
+body:not(.cover-view) #profile{display:block;max-width:115px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.cover-view) #compactStats{margin-left:auto;display:flex;align-items:center;gap:12px;color:#a7bfce;white-space:nowrap;font-size:13px}
+#compactStats b{color:#7ae5ea;font-size:17px;font-variant-numeric:tabular-nums}#compactStats #time{color:#ffd080}
+#moreMenu{position:relative}#moreMenu summary{list-style:none;border:1px solid #28465d;background:#19354b;cursor:pointer}#moreMenu summary::-webkit-details-marker{display:none}
+#morePanel{position:absolute;right:0;top:39px;width:180px;padding:10px;display:grid;gap:8px;border:1px solid #46647a;border-radius:8px;background:#10273b;box-shadow:0 10px 30px #0009;z-index:40;font-size:13px}#morePanel button{width:100%}
+body:not(.cover-view).racing #playMode{background:#9a6015;border-color:#ffd080;color:white}
+body:not(.cover-view) main.desktop-layout{width:100%;max-width:none;min-height:0;flex:1;margin:0;padding:0;display:flex;align-items:stretch;gap:0}
+body:not(.cover-view) #gameStage{width:100%;height:100%;min-height:0;flex:1;display:flex;align-items:stretch;gap:0;padding:0}
+body:not(.cover-view) #gameStage>.setup,body:not(.cover-view) #gameStage>.stats,body:not(.cover-view) #gameStage>.tools,body:not(.cover-view) #gameStage>.below{display:none}
+body:not(.cover-view) #boardScroll{width:100%;height:100%;min-height:0;max-height:none;flex:1;display:block;padding:0;overflow:hidden;border:0;border-radius:0;touch-action:none}
+body:not(.cover-view) #board{width:100%;height:100%;margin:0;display:grid;gap:var(--gap,1px);background:#091727}
+body:not(.cover-view) #board .cell{width:100%;height:100%;min-width:0;min-height:0;border-radius:1px;padding:0;touch-action:none;font-size:calc(var(--cell)*.53)}
+body:not(.cover-view) #board .cell.prob{font-size:calc(var(--cell)*.28)}
+body:not(.cover-view) #message{position:fixed;z-index:25;top:58px;left:50%;transform:translateX(-50%);max-width:90vw;min-height:0;padding:7px 14px;margin:0;white-space:normal;background:#081726ed;border:1px solid #516c80;border-radius:6px;pointer-events:none;box-shadow:0 3px 15px #0008;font-size:13px;line-height:1.5}
+#message[hidden]{display:none!important}
+@media(max-width:1150px){body:not(.cover-view) header.desktop-header{gap:4px;padding:4px}body:not(.cover-view) header button,body:not(.cover-view) header select,body:not(.cover-view) summary{font-size:12px;padding:3px 5px}body:not(.cover-view) #difficulty{width:151px}body:not(.cover-view) #playControls{gap:4px}body:not(.cover-view) #compactStats{gap:6px;font-size:11px}#compactStats b{font-size:14px}body:not(.cover-view) #profile{max-width:80px}}
+@media(max-width:850px){body:not(.cover-view) .brand b,body:not(.cover-view) #compactStats,body:not(.cover-view) #profile{display:none}body:not(.cover-view) .brand img{width:20px}body:not(.cover-view) #difficulty{width:130px}}
+
+body:not(.cover-view) #boardScroll{display:flex;align-items:center;justify-content:center}
+body:not(.cover-view) #board{flex:none}
+.home-credit{text-align:center;margin:20px 0 0;color:#b4c9d9;letter-spacing:1px}.home-credit{display:none}.cover-view .home-credit{display:block}
+
+#scores li.empty-scores{display:block;white-space:nowrap;text-align:center;color:#9eb7ca;padding:18px 0}

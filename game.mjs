@@ -1,0 +1,18 @@
+import {uniqueScores} from './scores.mjs';
+export const presets=[{rows:9,cols:9,mines:10},{rows:16,cols:16,mines:40},{rows:16,cols:30,mines:99}];
+export class Game {
+ constructor(rows=9,cols=9,mines=10){if(rows<5||rows>60||cols<5||cols>40||mines<1||mines>=rows*cols)throw Error('参数无效');this.rows=rows;this.cols=cols;this.total=mines;this.cells=Array.from({length:rows*cols},()=>({mine:false,open:false,flag:false,number:0}));this.status='ready';this.moves=0;this.start=0;this.elapsed=0;this.disabled=false;this.rescues=0;this.history=[];}
+ neighbors(i){const r=Math.floor(i/this.cols),c=i%this.cols,out=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if((dr||dc)&&nr>=0&&nr<this.rows&&nc>=0&&nc<this.cols)out.push(nr*this.cols+nc);}return out;}
+ snapshot(){const {history,...data}=this;return structuredClone(data);}
+ push(){this.history.push(this.snapshot());if(this.history.length>32)this.history.shift();}
+ undo(){if(this.status==='lost'||!this.history.length)return false;const disabled=this.disabled,rescues=this.rescues;Object.assign(this,this.history.pop());this.disabled=disabled;this.rescues=rescues;return true;}
+ place(i,random=Math.random){let forbidden=new Set([i,...this.neighbors(i)]);if(this.cells.length-forbidden.size<this.total)forbidden=new Set([i]);const candidates=this.cells.map((_,j)=>j).filter(j=>!forbidden.has(j));for(let j=candidates.length-1;j>0;j--){const k=Math.floor(random()*(j+1));[candidates[j],candidates[k]]=[candidates[k],candidates[j]];}for(const j of candidates.slice(0,this.total))this.cells[j].mine=true;for(let j=0;j<this.cells.length;j++)this.cells[j].number=this.neighbors(j).filter(k=>this.cells[k].mine).length;this.status='playing';this.start=Date.now();}
+ flag(i){if(this.status!=='playing'||this.cells[i].open)return false;if(!this.cells[i].flag&&this.cells.filter(c=>c.flag).length>=this.total)return false;this.push();this.cells[i].flag=!this.cells[i].flag;this.moves++;return true;}
+ flood(i){const q=[i];for(let p=0;p<q.length;p++){const j=q[p],c=this.cells[j];if(c.open||c.flag||c.mine)continue;c.open=true;if(!c.number)for(const k of this.neighbors(j))if(!this.cells[k].open)q.push(k);}}
+ finish(){if(this.cells.every(c=>c.mine||c.open)){this.status='won';this.elapsed=Date.now()-this.start;}}
+ reveal(i){if(!this.cells[i]||!['ready','playing'].includes(this.status)||this.cells[i].flag)return false;if(this.cells[i].open)return this.chord(i);this.push();if(this.status==='ready')this.place(i);this.moves++;if(this.cells[i].mine){this.cells[i].open=true;this.status='lost';this.elapsed=Date.now()-this.start;}else{this.flood(i);this.finish();}return true;}
+ chord(i){if(this.status!=='playing'||!this.cells[i].open||!this.cells[i].number)return false;const near=this.neighbors(i);if(near.filter(j=>this.cells[j].flag).length!==this.cells[i].number)return false;const targets=near.filter(j=>!this.cells[j].open&&!this.cells[j].flag);if(!targets.length)return false;this.push();this.moves++;for(const j of targets){if(this.cells[j].mine){this.cells[j].open=true;this.status='lost';this.elapsed=Date.now()-this.start;break;}this.flood(j);}if(this.status==='playing')this.finish();return true;}
+ rescue(i){if(this.status!=='playing'||this.disabled)return false;let target=i;if(this.cells[target].mine||this.cells[target].open)target=this.cells.findIndex(c=>!c.mine&&!c.open);if(target<0)return false;this.push();this.cells[target].flag=false;this.flood(target);this.moves++;this.rescues++;this.finish();return target;}
+ view(){return {rows:this.rows,cols:this.cols,total:this.total,cells:this.cells.map(c=>({open:c.open,flag:c.flag,number:c.open?c.number:0}))};}
+}
+export function recordScore(scores,entry){return uniqueScores([...scores,entry]);}
